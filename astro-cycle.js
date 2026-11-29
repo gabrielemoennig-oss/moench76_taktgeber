@@ -191,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const cycleInfo = getCyclePhase(birthObj, refObj);
     const lifeStage = getLifeStage(Number(cycleInfo.ageYears));
-    const moenchState = drawRandomMoenchState();
+    const moenchPair = drawMoenchStatePair();
 
     lockedResult = {
       lifeStage,
@@ -199,14 +199,14 @@ document.addEventListener("DOMContentLoaded", () => {
       gridT1,
       gridT2,
       precisionLabel,
-      moenchState
+      moenchPair
     };
 
     renderResult(lockedResult, document.getElementById("situation").value.trim());
   });
 
   btnReset.addEventListener("click", () => {
-    if (lockedResult && !confirm("aktuelle messung und zugelosten systemzustand wirklich zurücksetzen?")) {
+    if (lockedResult && !confirm("aktuelle messung und systemzustände wirklich zurücksetzen?")) {
       return;
     }
     lockedResult = null;
@@ -236,8 +236,11 @@ function renderResult(data, situationText) {
   document.getElementById("res-degree").textContent = `sonnenposition: ${data.gridT1.degree}° (basis t1)`;
   document.getElementById("res-precision").textContent = data.precisionLabel;
 
-  document.getElementById("res-moench-title").textContent = data.moenchState.label;
-  document.getElementById("res-moench-element").textContent = `bereich: ${data.moenchState.element} (${data.moenchState.dimension})`;
+  document.getElementById("res-moench-1-title").textContent = data.moenchPair.primary.label;
+  document.getElementById("res-moench-1-element").textContent = `bereich: ${data.moenchPair.primary.element} (${data.moenchPair.primary.dimension})`;
+
+  document.getElementById("res-moench-2-title").textContent = data.moenchPair.secondary.label;
+  document.getElementById("res-moench-2-element").textContent = `bereich: ${data.moenchPair.secondary.element} (${data.moenchPair.secondary.dimension})`;
 
   const situationLine = situationText
     ? `- aktuelle beobachtung: ${situationText}\n`
@@ -247,21 +250,22 @@ function renderResult(data, situationText) {
 `übersetze die folgenden messwerte in eine schlichte, leicht verständliche momentaufnahme für den alltag.
 
 nutze das bild einer brennenden kerze:
-- die kerze brennt weiter, auch wenn man wegschaut; beim nächsten hinsehen zeigt sich schlicht, wie weit der abbrand bereits fortgeschritten ist – bis das material irgendwann endet. jedes system durchläuft solche phasen von anfang bis ende, und wegschauen gehört ebenso dazu wie hinschauen.
+- die kerze brennt weiter, auch wenn man wegschaut; beim nächsten hinsehen zeigt sich schlicht, wie weit der abbrand bereits fortgeschritten ist – bis das material irgendwann endet. zudem hat keine kerze eine feste normgröße: durchmesser, materialvorrat und brenndauer unterscheiden sich je nach system. wegschauen gehört ebenso zum verlauf wie hinschauen.
 - der zeitabschnitt und die bahn-/segmentkoordinate (markierung auf dem in 64 abschnitte und 6 unterabschnitte geteilten jahreskreis; t1 als ausgangspunkt, t2 als 88°-bezugspunkt) zeigen den stand im zeitlichen verlauf. erwähne bei fehlender uhrzeit nüchtern, dass die tagesgenaue koordinate ein zeitfenster abbildet.
-- der mönch 76 systemzustand zeigt den momentanen physikalischen zustand im aktuellen ausschnitt (z. b. druck, stau, klarheit, dürre, zugluft oder abkühlung).
+- die beiden mönch 76 systemzustände geben zwei vergleichspunkte im aktuellen ausschnitt: zustand 1 (aktuell) zeigt das momentane geschehen, zustand 2 (basis / unterseite) bildet einen zweiten bezugspunkt für die beschaffenheit bzw. den rahmen im hintergrund.
 
 regeln für deine antwort:
 - schreibe in klarer, unkomplizierter alltagssprache ohne fach-jargon und erkläre die koordinate nicht mit esoterischen schlagworten.
 - verzichte vollständig auf esoterische begriffe (kein karma, keine seelenaufgabe, keine heilung, kein schicksal).
 - gib keine ratschläge, keine „du solltest“-sätze und keine psychologischen diagnosen.
-- beschreibe nur, an welchem punkt im verlauf das system gerade steht und wie die drei werte zusammenpassen.
+- beschreibe nur, an welchem punkt im verlauf das system gerade steht und wie die werte zusammenpassen.
 
 messwerte:
 - lebensabschnitt: ${data.lifeStage}
 - aktueller zeit-takt: ${data.cycleInfo.phaseName} (${data.cycleInfo.progress}% durchlaufen)
 - bahn- & segmentkoordinate: t1 segment ${data.gridT1.segment}.${data.gridT1.line}, t2 (88°-delta) segment ${data.gridT2.segment}.${data.gridT2.line} (${data.precisionLabel})
-- mönch 76 systemzustand: ${data.moenchState.label} (${data.moenchState.dimension})
+- mönch 76 systemzustand 1 (aktuell): ${data.moenchPair.primary.label} (${data.moenchPair.primary.dimension})
+- mönch 76 systemzustand 2 (basis / unterseite): ${data.moenchPair.secondary.label} (${data.moenchPair.secondary.dimension})
 ${situationLine}`;
 
   document.getElementById("ki-prompt").value = promptText;
