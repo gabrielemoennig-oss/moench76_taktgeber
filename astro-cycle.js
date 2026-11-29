@@ -206,7 +206,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   btnReset.addEventListener("click", () => {
-    if (lockedResult && !confirm("aktuelle messung und zugelosten zustand wirklich zurücksetzen?")) {
+    if (lockedResult && !confirm("aktuelle messung und zugelosten systemzustand wirklich zurücksetzen?")) {
       return;
     }
     lockedResult = null;
@@ -247,12 +247,12 @@ function renderResult(data, situationText) {
 `übersetze die folgenden messwerte in eine schlichte, leicht verständliche momentaufnahme für den alltag.
 
 nutze das bild eines wachsenden baums im zeitraffer:
-- der zeitabschnitt und die grundkoordinate zeigen die langfristige wachstums- und jahresphase des baums.
-- der zugeloste zustandswert aus mönch 76 zeigt das aktuelle wetter oder den physikalischen momentzustand (z. b. druck, stau, klarheit, dürre).
+- der zeitabschnitt und die bahn-/segmentkoordinate (markierung auf dem in 64 abschnitte und 6 unterabschnitte geteilten jahreskreis; t1 als ausgangspunkt, t2 als 88°-bezugspunkt) zeigen die langfristige wachstums- und jahresphase des baums. erwähne bei fehlender uhrzeit nüchtern, dass die tagesgenaue koordinate ein zeitfenster abbildet.
+- der mönch 76 systemzustand zeigt das aktuelle wetter oder den physikalischen momentzustand (z. b. druck, stau, klarheit, dürre).
 - falls eine aktuelle beobachtung eingetragen ist, prüfe nüchtern, ob hier gerade eine äußere überlagerung wirkt (vergleichbar mit blattläusen oder raupen wie dem eichenprozessionsspinner auf einem baum, die saft abziehen oder reizung auslösen, ohne selbst der baum zu sein).
 
 regeln für deine antwort:
-- schreibe in klarer, unkomplizierter alltagssprache ohne fach-jargon.
+- schreibe in klarer, unkomplizierter alltagssprache ohne fach-jargon und erkläre die koordinate nicht mit esoterischen schlagworten.
 - verzichte vollständig auf esoterische begriffe (kein karma, keine seelenaufgabe, keine heilung, kein schicksal).
 - gib keine ratschläge, keine „du solltest“-sätze und keine psychologischen diagnosen.
 - beschreibe nur, an welchem punkt im verlauf das system gerade steht und wie die drei werte zusammenpassen.
@@ -260,8 +260,8 @@ regeln für deine antwort:
 messwerte:
 - lebensabschnitt: ${data.lifeStage}
 - aktueller zeit-takt: ${data.cycleInfo.phaseName} (${data.cycleInfo.progress}% durchlaufen)
-- grundkoordinate (64er-raster): t1 segment ${data.gridT1.segment}.${data.gridT1.line}, t2 (88°-delta) segment ${data.gridT2.segment}.${data.gridT2.line} (${data.precisionLabel})
-- zugeloster zustandswert (mönch 76): ${data.moenchState.label} (${data.moenchState.dimension})
+- bahn- & segmentkoordinate: t1 segment ${data.gridT1.segment}.${data.gridT1.line}, t2 (88°-delta) segment ${data.gridT2.segment}.${data.gridT2.line} (${data.precisionLabel})
+- mönch 76 systemzustand: ${data.moenchState.label} (${data.moenchState.dimension})
 ${situationLine}`;
 
   document.getElementById("ki-prompt").value = promptText;
