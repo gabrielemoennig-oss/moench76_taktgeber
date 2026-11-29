@@ -240,16 +240,16 @@ function renderResult(data, situationText) {
   document.getElementById("res-moench-element").textContent = `bereich: ${data.moenchState.element} (${data.moenchState.dimension})`;
 
   const situationLine = situationText
-    ? `- aktuelle beobachtung / mögliche äußere überlagerung: ${situationText}\n`
+    ? `- aktuelle beobachtung: ${situationText}\n`
     : "";
 
   const promptText =
 `übersetze die folgenden messwerte in eine schlichte, leicht verständliche momentaufnahme für den alltag.
 
-nutze das bild eines wachsenden baums im zeitraffer:
-- der zeitabschnitt und die bahn-/segmentkoordinate (markierung auf dem in 64 abschnitte und 6 unterabschnitte geteilten jahreskreis; t1 als ausgangspunkt, t2 als 88°-bezugspunkt) zeigen die langfristige wachstums- und jahresphase des baums. erwähne bei fehlender uhrzeit nüchtern, dass die tagesgenaue koordinate ein zeitfenster abbildet.
-- der mönch 76 systemzustand zeigt das aktuelle wetter oder den physikalischen momentzustand (z. b. druck, stau, klarheit, dürre).
-- falls eine aktuelle beobachtung eingetragen ist, prüfe nüchtern, ob hier gerade eine äußere überlagerung wirkt (vergleichbar mit blattläusen oder raupen wie dem eichenprozessionsspinner auf einem baum, die saft abziehen oder reizung auslösen, ohne selbst der baum zu sein).
+nutze das bild einer brennenden kerze:
+- die kerze brennt weiter, auch wenn man wegschaut; beim nächsten hinsehen zeigt sich schlicht, wie weit der abbrand bereits fortgeschritten ist – bis das material irgendwann endet. jedes system durchläuft solche phasen von anfang bis ende, und wegschauen gehört ebenso dazu wie hinschauen.
+- der zeitabschnitt und die bahn-/segmentkoordinate (markierung auf dem in 64 abschnitte und 6 unterabschnitte geteilten jahreskreis; t1 als ausgangspunkt, t2 als 88°-bezugspunkt) zeigen den stand im zeitlichen verlauf. erwähne bei fehlender uhrzeit nüchtern, dass die tagesgenaue koordinate ein zeitfenster abbildet.
+- der mönch 76 systemzustand zeigt den momentanen physikalischen zustand im aktuellen ausschnitt (z. b. druck, stau, klarheit, dürre, zugluft oder abkühlung).
 
 regeln für deine antwort:
 - schreibe in klarer, unkomplizierter alltagssprache ohne fach-jargon und erkläre die koordinate nicht mit esoterischen schlagworten.
