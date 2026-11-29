@@ -1,269 +1,178 @@
-// --- 1. ASTRONOMISCHE BERECHNUNG (OFFLINE IM BROWSER) ---
-
-function toJulianDay(year, month, day, decimalHour) {
-  if (month <= 2) {
-    year -= 1;
-    month += 12;
-  }
-  const A = Math.floor(year / 100);
-  const B = 2 - A + Math.floor(A / 4);
-  return (
-    Math.floor(365.25 * (year + 4716)) +
-    Math.floor(30.6001 * (month + 1)) +
-    day +
-    decimalHour / 24.0 +
-    B -
-    1524.5
-  );
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --text: #1f1f1d;
+  --muted: #61615c;
+  --border: #dcdcd6;
+  --accent: #2f2f2b;
+  --accent-text: #ffffff;
 }
 
-// Sonnenlänge in Grad (0..360) auf der Ekliptik (Meeus-Algorithmus)
-function getSunLongitude(jd) {
-  const T = (jd - 2451545.0) / 36525.0;
-  const L0 = (280.46646 + 36000.76983 * T + 0.0003032 * T * T) % 360;
-  const M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) % 360;
-  const Mrad = (M * Math.PI) / 180;
-
-  const C =
-    (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mrad) +
-    (0.019993 - 0.000101 * T) * Math.sin(2 * Mrad) +
-    0.000289 * Math.sin(3 * Mrad);
-
-  const trueLong = L0 + C;
-  const omega = 125.04 - 1934.136 * T;
-  const apparentLong = trueLong - 0.00569 - 0.00478 * Math.sin((omega * Math.PI) / 180);
-
-  return ((apparentLong % 360) + 360) % 360;
+* {
+  box-sizing: border-box;
 }
 
-// Umrechnung Ekliptik-Grad in 64er-Segment und 6er-Linie (Startpunkt 313.25°)
-function mapTo64Grid(sunDeg) {
-  const offsetDeg = ((sunDeg - 313.25) % 360 + 360) % 360;
-  const segmentSize = 360 / 64; // 5.625°
-  const lineSize = segmentSize / 6; // 0.9375°
-
-  const segment = Math.floor(offsetDeg / segmentSize) + 1;
-  const line = Math.floor((offsetDeg % segmentSize) / lineSize) + 1;
-
-  return {
-    degree: sunDeg.toFixed(2),
-    segment,
-    line
-  };
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  text-transform: lowercase;
 }
 
-// Exakte Rückrechnung für das 88°-Delta (T2) per Bisektion
-function find88DegreeDelta(birthJd) {
-  const targetSun = ((getSunLongitude(birthJd) - 88) % 360 + 360) % 360;
-  let low = birthJd - 92;
-  let high = birthJd - 85;
-
-  for (let i = 0; i < 30; i++) {
-    const mid = (low + high) / 2;
-    const midSun = getSunLongitude(mid);
-    let diff = ((targetSun - midSun + 540) % 360) - 180;
-    if (diff > 0) {
-      low = mid;
-    } else {
-      high = mid;
-    }
-  }
-  return getSunLongitude((low + high) / 2);
+.container {
+  max-width: 820px;
+  margin: 0 auto;
 }
 
-// --- 2. LEBENSABSCHNITT & ZEITZYKLUS (ENTSPIRITUALISIERT) ---
-
-function getLifeStage(ageYears) {
-  if (ageYears < 13) {
-    return "kindheit (übernahme äußerer strukturen)";
-  }
-  if (ageYears < 21) {
-    return "jugend (ablösung und erste abgrenzung)";
-  }
-  if (ageYears < 48) {
-    return "erwachsenenalter (aufbau, rollen und anpassung)";
-  }
-  if (ageYears <= 52) {
-    return "lebensmitte-übergang um 50 (neuordnung der maßstäbe)";
-  }
-  return "späteres erwachsenenalter (konsolidierung und beobachtung)";
+.header {
+  margin-bottom: 1.5rem;
 }
 
-// Zyklus-Taktung (120-jahre-modell in 9 abschnitten als nüchterne zeitfenster)
-const CYCLE_PHASES = [
-  { name: "takt 1 (umbruch / neuansatz)", years: 7 },
-  { name: "takt 2 (ausgleich / beziehung)", years: 20 },
-  { name: "takt 3 (fokus / bündelung)", years: 6 },
-  { name: "takt 4 (wahrnehmung / innenraum)", years: 10 },
-  { name: "takt 5 (durchsetzung / impuls)", years: 7 },
-  { name: "takt 6 (beschleunigung / umbau)", years: 18 },
-  { name: "takt 7 (erweiterung / ordnung)", years: 16 },
-  { name: "takt 8 (verdichtung / grenze)", years: 19 },
-  { name: "takt 9 (austausch / bewegung)", years: 17 }
-];
-
-function getCyclePhase(birthDateObj, refDateObj) {
-  const diffMs = refDateObj - birthDateObj;
-  const ageYears = diffMs / (1000 * 60 * 60 * 24 * 365.2425);
-  const cyclePos = ((ageYears % 120) + 120) % 120;
-
-  let elapsed = 0;
-  for (const phase of CYCLE_PHASES) {
-    const start = elapsed;
-    const end = elapsed + phase.years;
-    if (cyclePos >= start && cyclePos < end) {
-      const progress = Math.round(((cyclePos - start) / phase.years) * 100);
-      return {
-        ageYears: ageYears.toFixed(1),
-        phaseName: phase.name,
-        progress
-      };
-    }
-    elapsed = end;
-  }
-  return {
-    ageYears: ageYears.toFixed(1),
-    phaseName: CYCLE_PHASES[0].name,
-    progress: 0
-  };
+h1 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.6rem;
+  font-weight: 600;
 }
 
-// --- 3. OBERFLÄCHEN-STEUERUNG ---
+h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
 
-let lockedResult = null;
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
 
-document.addEventListener("DOMContentLoaded", () => {
-  const refInput = document.getElementById("ref-date");
-  const todayStr = new Date().toISOString().split("T")[0];
-  refInput.value = todayStr;
+.intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.92rem;
+}
 
-  const timeMode = document.getElementById("time-mode");
-  const windowField = document.getElementById("window-field");
-  const exactField = document.getElementById("exact-field");
+.intro p {
+  margin: 0 0 0.6rem 0;
+}
 
-  timeMode.addEventListener("change", () => {
-    windowField.classList.toggle("hidden", timeMode.value !== "window");
-    exactField.classList.toggle("hidden", timeMode.value !== "exact");
-  });
+.intro p:last-child {
+  margin-bottom: 0;
+}
 
-  const form = document.getElementById("system-form");
-  const btnReset = document.getElementById("btn-reset");
-  const btnCopy = document.getElementById("btn-copy");
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+.grid-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
 
-    if (lockedResult) {
-      alert("für diese sitzung liegt bereits ein ergebnis vor. bitte zuerst zurücksetzen, um neu zu berechnen.");
-      return;
-    }
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
 
-    const birthDateVal = document.getElementById("birth-date").value;
-    const refDateVal = document.getElementById("ref-date").value;
-    if (!birthDateVal || !refDateVal) return;
+label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
 
-    const [y, m, d] = birthDateVal.split("-").map(Number);
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  text-transform: lowercase;
+}
 
-    let timeStr = "12:00";
-    let precisionLabel = "ohne uhrzeit (tageswert / 12:00 utc – übergänge innerhalb des tages offen)";
+textarea {
+  width: 100%;
+  resize: vertical;
+  line-height: 1.45;
+}
 
-    if (timeMode.value === "window") {
-      timeStr = document.getElementById("time-window").value;
-      precisionLabel = `grobes zeitfenster (${timeStr} utc – richtwert)`;
-    } else if (timeMode.value === "exact") {
-      timeStr = document.getElementById("birth-time").value || "12:00";
-      precisionLabel = `zeitgenau (${timeStr} utc)`;
-    }
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
 
-    const [hh, mm] = timeStr.split(":").map(Number);
-    const decimalHour = hh + mm / 60;
+button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+  text-transform: lowercase;
+}
 
-    const jdBirth = toJulianDay(y, m, d, decimalHour);
-    const sunT1 = getSunLongitude(jdBirth);
-    const sunT2 = find88DegreeDelta(jdBirth);
+button.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
 
-    const gridT1 = mapTo64Grid(sunT1);
-    const gridT2 = mapTo64Grid(sunT2);
+button:hover {
+  opacity: 0.9;
+}
 
-    const birthObj = new Date(Date.UTC(y, m - 1, d, hh, mm));
-    const [ry, rm, rd] = refDateVal.split("-").map(Number);
-    const refObj = new Date(Date.UTC(ry, rm - 1, rd, 12, 0));
+.grid-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
 
-    const cycleInfo = getCyclePhase(birthObj, refObj);
-    const lifeStage = getLifeStage(Number(cycleInfo.ageYears));
-    const moenchState = drawRandomMoenchState();
+.result-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.1rem;
+}
 
-    lockedResult = {
-      lifeStage,
-      cycleInfo,
-      gridT1,
-      gridT2,
-      precisionLabel,
-      moenchState
-    };
+.value {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
 
-    renderResult(lockedResult, document.getElementById("situation").value.trim());
-  });
+.meta {
+  margin: 0 0 0.35rem 0;
+  font-size: 0.95rem;
+}
 
-  btnReset.addEventListener("click", () => {
-    if (lockedResult && !confirm("aktuelle messung und zugelosten systemzustand wirklich zurücksetzen?")) {
-      return;
-    }
-    lockedResult = null;
-    form.reset();
-    refInput.value = todayStr;
-    windowField.classList.add("hidden");
-    exactField.classList.add("hidden");
-    document.getElementById("result-section").classList.add("hidden");
-    document.getElementById("copy-status").textContent = "";
-  });
+.detail {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
 
-  btnCopy.addEventListener("click", () => {
-    const promptEl = document.getElementById("ki-prompt");
-    promptEl.select();
-    navigator.clipboard.writeText(promptEl.value).then(() => {
-      document.getElementById("copy-status").textContent = "kopiert.";
-    });
-  });
-});
+.status {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
 
-function renderResult(data, situationText) {
-  document.getElementById("res-life-stage").textContent = data.lifeStage;
-  document.getElementById("res-dasha").textContent = `${data.cycleInfo.phaseName} (${data.cycleInfo.progress}% durchlaufen)`;
-  document.getElementById("res-age").textContent = `alter am stichtag: ${data.cycleInfo.ageYears} jahre`;
-
-  document.getElementById("res-segment").textContent = `t1: segment ${data.gridT1.segment}.${data.gridT1.line} | t2 (88°): ${data.gridT2.segment}.${data.gridT2.line}`;
-  document.getElementById("res-degree").textContent = `sonnenposition: ${data.gridT1.degree}° (basis t1)`;
-  document.getElementById("res-precision").textContent = data.precisionLabel;
-
-  document.getElementById("res-moench-title").textContent = data.moenchState.label;
-  document.getElementById("res-moench-element").textContent = `bereich: ${data.moenchState.element} (${data.moenchState.dimension})`;
-
-  const situationLine = situationText
-    ? `- aktuelle beobachtung / mögliche äußere überlagerung: ${situationText}\n`
-    : "";
-
-  const promptText =
-`übersetze die folgenden messwerte in eine schlichte, leicht verständliche momentaufnahme für den alltag.
-
-nutze das bild eines wachsenden baums im zeitraffer:
-- der zeitabschnitt und die bahn-/segmentkoordinate (markierung auf dem in 64 abschnitte und 6 unterabschnitte geteilten jahreskreis; t1 als ausgangspunkt, t2 als 88°-bezugspunkt) zeigen die langfristige wachstums- und jahresphase des baums. erwähne bei fehlender uhrzeit nüchtern, dass die tagesgenaue koordinate ein zeitfenster abbildet.
-- der mönch 76 systemzustand zeigt das aktuelle wetter oder den physikalischen momentzustand (z. b. druck, stau, klarheit, dürre).
-- falls eine aktuelle beobachtung eingetragen ist, prüfe nüchtern, ob hier gerade eine äußere überlagerung wirkt (vergleichbar mit blattläusen oder raupen wie dem eichenprozessionsspinner auf einem baum, die saft abziehen oder reizung auslösen, ohne selbst der baum zu sein).
-
-regeln für deine antwort:
-- schreibe in klarer, unkomplizierter alltagssprache ohne fach-jargon und erkläre die koordinate nicht mit esoterischen schlagworten.
-- verzichte vollständig auf esoterische begriffe (kein karma, keine seelenaufgabe, keine heilung, kein schicksal).
-- gib keine ratschläge, keine „du solltest“-sätze und keine psychologischen diagnosen.
-- beschreibe nur, an welchem punkt im verlauf das system gerade steht und wie die drei werte zusammenpassen.
-
-messwerte:
-- lebensabschnitt: ${data.lifeStage}
-- aktueller zeit-takt: ${data.cycleInfo.phaseName} (${data.cycleInfo.progress}% durchlaufen)
-- bahn- & segmentkoordinate: t1 segment ${data.gridT1.segment}.${data.gridT1.line}, t2 (88°-delta) segment ${data.gridT2.segment}.${data.gridT2.line} (${data.precisionLabel})
-- mönch 76 systemzustand: ${data.moenchState.label} (${data.moenchState.dimension})
-${situationLine}`;
-
-  document.getElementById("ki-prompt").value = promptText;
-  document.getElementById("result-section").classList.remove("hidden");
+.hidden {
+  display: none;
 }
