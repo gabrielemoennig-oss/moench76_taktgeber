@@ -10,15 +10,15 @@
   <main class="container">
     <header class="header">
       <h1>taktgeber</h1>
-      <p class="subtitle">zeitabschnitt, position und systemzustand im jeweiligen jetzt</p>
+      <p class="subtitle">zeitabschnitt, position und systemzustände im jeweiligen jetzt</p>
     </header>
 
     <section class="intro" aria-label="hinweis zur funktionsweise">
       <p>
-        wie eine brennende kerze zeigt diese übersicht drei größen nebeneinander: in welchem langfristigen zeitabschnitt der verlauf gerade steht, welche grundkoordinate im raster vorliegt und welcher physikalische zustand aus mönch 76 im aktuellen moment sichtbar wird.
+        wie eine brennende kerze zeigt diese übersicht die zeitliche position und zwei zustandsmarken aus mönch 76 nebeneinander: in welchem langfristigen zeitabschnitt der verlauf gerade steht, welche grundkoordinate im raster vorliegt und welche zwei physikalischen zustände im aktuellen moment sichtbar werden.
       </p>
       <p>
-        eine kerze brennt weiter, auch wenn man wegschaut – und beim nächsten hinsehen fällt manchmal erst auf, wie weit das material bereits heruntergebrannt ist, bis der docht irgendwann erlischt. jedes system durchläuft solche zeitlichen phasen von anfang bis ende; wegschauen gehört ebenso dazu wie hinschauen. genau so trennt diese ansicht den langfristigen zeitlauf von der aktuellen momentaufnahme.
+        eine kerze brennt weiter, auch wenn man wegschaut – und beim nächsten hinsehen fällt manchmal erst auf, wie weit das material bereits heruntergebrannt ist, bis der docht irgendwann erlischt. zudem gibt es keine einheitliche normgröße: kerzen haben unterschiedliche durchmesser, vorräte und brenndauern. jedes system durchläuft solche phasen von anfang bis ende; wegschauen gehört ebenso dazu wie hinschauen.
       </p>
       <p>
         alle berechnungen laufen offline direkt in deinem browser. es handelt sich um keine esoterische deutung, keine diagnose und keine handlungsanweisung. das geburtsdatum genügt als startpunkt; ohne genaue uhrzeit bezieht sich der tagesabhängige teil auf ein zeitfenster statt auf einen exakten punkt.
@@ -95,19 +95,23 @@
         </article>
 
         <article class="result-box">
-          <h2>3. mönch 76 systemzustand</h2>
-          <p class="value" id="res-moench-title">–</p>
-          <p class="meta" id="res-moench-element">–</p>
-          <p class="detail">automatisch aus 32 zuständen gezogen</p>
+          <h2>3. mönch 76 systemzustände</h2>
+          <p class="detail">zustand 1 (aktuell):</p>
+          <p class="value" id="res-moench-1-title">–</p>
+          <p class="meta" id="res-moench-1-element">–</p>
+
+          <p class="detail" style="margin-top: 0.65rem;">zustand 2 (basis / unterseite):</p>
+          <p class="value" id="res-moench-2-title">–</p>
+          <p class="meta" id="res-moench-2-element">–</p>
         </article>
       </div>
 
       <section class="card prompt-box">
         <h2>textbaustein für eine ki (optional)</h2>
         <p class="detail">
-          diesen text kannst du kopieren und in eine ki deiner wahl einfügen, um die drei messwerte in schlichter alltagssprache spiegeln zu lassen:
+          diesen text kannst du kopieren und in eine ki deiner wahl einfügen, um die messwerte in schlichter alltagssprache spiegeln zu lassen:
         </p>
-        <textarea id="ki-prompt" rows="15" readonly></textarea>
+        <textarea id="ki-prompt" rows="17" readonly></textarea>
         <div class="actions">
           <button type="button" id="btn-copy" class="secondary">textbaustein kopieren</button>
           <span id="copy-status" class="status"></span>
