@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>standpunkt & zyklus – raum für reduktion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>standpunkt & zyklus</h1>
+      <p class="subtitle">nüchterne momentaufnahme aus zeitabschnitt, koordinate und zustandswert</p>
+    </header>
+
+    <section class="intro" aria-label="hinweis zur funktionsweise">
+      <p>
+        dieses werkzeug verbindet drei messgrößen zu einer einfachen übersicht: einen zeitlichen lebens- und zyklusabschnitt, eine astronomische position auf der sonnenbahn und einen automatisch zugelosten zustandswert aus mönch 76.
+      </p>
+      <p>
+        alle berechnungen laufen direkt in deinem browser ab. es handelt sich um keine esoterische auswertung, keine charakterfestlegung und keine handlungsanweisung. das geburtsdatum genügt als startpunkt; ohne genaue uhrzeit bezieht sich der tagesabhängige teil auf ein zeitfenster statt auf einen exakten punkt.
+      </p>
+    </section>
+
+    <section class="card" aria-label="eingabe">
+      <form id="system-form">
+        <div class="grid-inputs">
+          <div class="field">
+            <label for="birth-date">geburtsdatum (pflichtfeld)</label>
+            <input type="date" id="birth-date" required />
+          </div>
+
+          <div class="field">
+            <label for="time-mode">geburtszeit (optional)</label>
+            <select id="time-mode">
+              <option value="none" selected>keine angabe (tageswert / 12:00 utc)</option>
+              <option value="window">grobes zeitfenster</option>
+              <option value="exact">exakte uhrzeit (utc)</option>
+            </select>
+          </div>
+
+          <div class="field hidden" id="window-field">
+            <label for="time-window">zeitfenster</label>
+            <select id="time-window">
+              <option value="03:00">nacht (ca. 00:00 – 06:00)</option>
+              <option value="09:00">vormittag (ca. 06:00 – 12:00)</option>
+              <option value="15:00">nachmittag (ca. 12:00 – 18:00)</option>
+              <option value="21:00">abend (ca. 18:00 – 24:00)</option>
+            </select>
+          </div>
+
+          <div class="field hidden" id="exact-field">
+            <label for="birth-time">uhrzeit (utc)</label>
+            <input type="time" id="birth-time" value="12:00" />
+          </div>
+
+          <div class="field">
+            <label for="ref-date">stichtag (standard: heute)</label>
+            <input type="date" id="ref-date" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="situation">aktuelle frage oder beobachtung (optional, nur für ki-textbaustein)</label>
+          <input type="text" id="situation" placeholder="z. b. übergang im beruf oder räumliche veränderung" />
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="btn-calc">standpunkt ermitteln</button>
+          <button type="button" id="btn-reset" class="secondary">zurücksetzen</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result-section" class="hidden" aria-live="polite">
+      <div class="grid-results">
+        <article class="result-box">
+          <h2>1. zeitabschnitt & zyklus</h2>
+          <p class="value" id="res-life-stage">–</p>
+          <p class="meta" id="res-dasha">–</p>
+          <p class="detail" id="res-age">–</p>
+        </article>
+
+        <article class="result-box">
+          <h2>2. bahn- & segmentkoordinate</h2>
+          <p class="value" id="res-segment">–</p>
+          <p class="meta" id="res-degree">–</p>
+          <p class="detail" id="res-precision">–</p>
+        </article>
+
+        <article class="result-box">
+          <h2>3. mönch 76 (zugelost)</h2>
+          <p class="value" id="res-moench-title">–</p>
+          <p class="meta" id="res-moench-element">–</p>
+          <p class="detail">automatisch aus 32 zuständen gezogen</p>
+        </article>
+      </div>
+
+      <section class="card prompt-box">
+        <h2>textbaustein für eine ki (optional)</h2>
+        <p class="detail">
+          falls du die drei werte mit einem sprachmodell in alltagssprache spiegeln möchtest, kannst du diesen text kopieren:
+        </p>
+        <textarea id="ki-prompt" rows="11" readonly></textarea>
+        <div class="actions">
+          <button type="button" id="btn-copy" class="secondary">textbaustein kopieren</button>
+          <span id="copy-status" class="status"></span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="moench76.js"></script>
+  <script src="astro-cycle.js"></script>
+</body>
+</html>
