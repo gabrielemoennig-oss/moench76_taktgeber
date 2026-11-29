@@ -237,26 +237,31 @@ function renderResult(data, situationText) {
   document.getElementById("res-precision").textContent = data.precisionLabel;
 
   document.getElementById("res-moench-title").textContent = data.moenchState.label;
-  document.getElementById("res-moench-element").textContent = `bereich: ${data.moenchState.element}`;
+  document.getElementById("res-moench-element").textContent = `bereich: ${data.moenchState.element} (${data.moenchState.dimension})`;
 
   const situationLine = situationText
-    ? `- aktuelle beobachtung / frage: ${situationText}\n`
+    ? `- aktuelle beobachtung / mögliche äußere überlagerung: ${situationText}\n`
     : "";
 
   const promptText =
-`übersetze die folgenden drei messwerte in eine schlichte, alltagstaugliche momentaufnahme.
+`übersetze die folgenden messwerte in eine schlichte, leicht verständliche momentaufnahme für den alltag.
+
+nutze das bild eines wachsenden baums im zeitraffer:
+- der zeitabschnitt und die grundkoordinate zeigen die langfristige wachstums- und jahresphase des baums.
+- der zugeloste zustandswert aus mönch 76 zeigt das aktuelle wetter oder den physikalischen momentzustand (z. b. druck, stau, klarheit, dürre).
+- falls eine aktuelle beobachtung eingetragen ist, prüfe nüchtern, ob hier gerade eine äußere überlagerung wirkt (vergleichbar mit blattläusen oder raupen wie dem eichenprozessionsspinner auf einem baum, die saft abziehen oder reizung auslösen, ohne selbst der baum zu sein).
 
 regeln für deine antwort:
-- nutze einfache, klare alltagssprache ohne fach-jargon.
+- schreibe in klarer, unkomplizierter alltagssprache ohne fach-jargon.
 - verzichte vollständig auf esoterische begriffe (kein karma, keine seelenaufgabe, keine heilung, kein schicksal).
 - gib keine ratschläge, keine „du solltest“-sätze und keine psychologischen diagnosen.
-- beschreibe nur, wie zeitabschnitt, grundkoordinate und der zugeloste zustandswert gerade nebeneinander stehen.
+- beschreibe nur, an welchem punkt im verlauf das system gerade steht und wie die drei werte zusammenpassen.
 
 messwerte:
 - lebensabschnitt: ${data.lifeStage}
 - aktueller zeit-takt: ${data.cycleInfo.phaseName} (${data.cycleInfo.progress}% durchlaufen)
 - grundkoordinate (64er-raster): t1 segment ${data.gridT1.segment}.${data.gridT1.line}, t2 (88°-delta) segment ${data.gridT2.segment}.${data.gridT2.line} (${data.precisionLabel})
-- zugeloster zustandswert (mönch 76): ${data.moenchState.label}
+- zugeloster zustandswert (mönch 76): ${data.moenchState.label} (${data.moenchState.dimension})
 ${situationLine}`;
 
   document.getElementById("ki-prompt").value = promptText;
