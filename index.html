@@ -3,22 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>standpunkt & zyklus – raum für reduktion</title>
+  <title>taktgeber – raum für reduktion</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="container">
     <header class="header">
-      <h1>standpunkt & zyklus</h1>
-      <p class="subtitle">nüchterne momentaufnahme aus zeitabschnitt, koordinate und zustandswert</p>
+      <h1>taktgeber</h1>
+      <p class="subtitle">zeitabschnitt, position und zustandswert im jeweiligen jetzt</p>
     </header>
 
     <section class="intro" aria-label="hinweis zur funktionsweise">
       <p>
-        dieses werkzeug verbindet drei messgrößen zu einer einfachen übersicht: einen zeitlichen lebens- und zyklusabschnitt, eine astronomische position auf der sonnenbahn und einen automatisch zugelosten zustandswert aus mönch 76.
+        wie ein zeitraffer bei einem wachsenden baum zeigt diese übersicht drei größen nebeneinander: in welchem langfristigen zeitabschnitt der verlauf gerade steht, welche grundkoordinate im raster vorliegt und welcher physikalische zustand aus mönch 76 im aktuellen moment sichtbar wird.
       </p>
       <p>
-        alle berechnungen laufen direkt in deinem browser ab. es handelt sich um keine esoterische auswertung, keine charakterfestlegung und keine handlungsanweisung. das geburtsdatum genügt als startpunkt; ohne genaue uhrzeit bezieht sich der tagesabhängige teil auf ein zeitfenster statt auf einen exakten punkt.
+        ein baum wächst in festen jahres- und wachstumsphasen, kann aber zeitweise von äußeren einflüssen überlagert werden – etwa durch blattläuse oder raupen wie den eichenprozessionsspinner, die saft abziehen oder reizungen auslösen, ohne selbst der baum zu sein. genau so trennt diese ansicht den langfristigen zeitlauf von der aktuellen momentaufnahme.
+      </p>
+      <p>
+        alle berechnungen laufen offline direkt in deinem browser. es handelt sich um keine esoterische deutung, keine diagnose und keine handlungsanweisung. das geburtsdatum genügt als startpunkt; ohne genaue uhrzeit bezieht sich der tagesabhängige teil auf ein zeitfenster statt auf einen exakten punkt.
       </p>
     </section>
 
@@ -61,8 +64,8 @@
         </div>
 
         <div class="field">
-          <label for="situation">aktuelle frage oder beobachtung (optional, nur für ki-textbaustein)</label>
-          <input type="text" id="situation" placeholder="z. b. übergang im beruf oder räumliche veränderung" />
+          <label for="situation">aktuelle beobachtung oder überlagerung im alltag (optional, für ki-textbaustein)</label>
+          <input type="text" id="situation" placeholder="z. b. äußerer druck im beruf, rollenwechsel oder unruhe im umfeld" />
         </div>
 
         <div class="actions">
@@ -75,7 +78,7 @@
     <section id="result-section" class="hidden" aria-live="polite">
       <div class="grid-results">
         <article class="result-box">
-          <h2>1. zeitabschnitt & zyklus</h2>
+          <h2>1. zeitabschnitt & takt</h2>
           <p class="value" id="res-life-stage">–</p>
           <p class="meta" id="res-dasha">–</p>
           <p class="detail" id="res-age">–</p>
@@ -99,9 +102,9 @@
       <section class="card prompt-box">
         <h2>textbaustein für eine ki (optional)</h2>
         <p class="detail">
-          falls du die drei werte mit einem sprachmodell in alltagssprache spiegeln möchtest, kannst du diesen text kopieren:
+          diesen text kannst du kopieren und in eine ki deiner wahl einfügen, um die drei messwerte in schlichter alltagssprache spiegeln zu lassen:
         </p>
-        <textarea id="ki-prompt" rows="11" readonly></textarea>
+        <textarea id="ki-prompt" rows="13" readonly></textarea>
         <div class="actions">
           <button type="button" id="btn-copy" class="secondary">textbaustein kopieren</button>
           <span id="copy-status" class="status"></span>
