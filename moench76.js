@@ -40,9 +40,18 @@ const MOENCH76_STATES = [
   { element: "feuer", dimension: "energie & thermik", number: "08", id: "feuer-08", label: "feuer 08 – kälte" }
 ];
 
-function drawRandomMoenchState() {
-  const array = new Uint32Array(1);
-  window.crypto.getRandomValues(array);
-  const index = array[0] % MOENCH76_STATES.length;
-  return MOENCH76_STATES[index];
+function drawMoenchStatePair() {
+  const randomValues = new Uint32Array(2);
+  window.crypto.getRandomValues(randomValues);
+
+  const primaryIndex = randomValues[0] % MOENCH76_STATES.length;
+  let secondaryIndex = randomValues[1] % (MOENCH76_STATES.length - 1);
+  if (secondaryIndex >= primaryIndex) {
+    secondaryIndex += 1;
+  }
+
+  return {
+    primary: MOENCH76_STATES[primaryIndex],
+    secondary: MOENCH76_STATES[secondaryIndex]
+  };
 }
