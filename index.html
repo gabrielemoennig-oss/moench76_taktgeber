@@ -10,7 +10,7 @@
   <main class="container">
     <header class="header">
       <h1>taktgeber</h1>
-      <p class="subtitle">zeitabschnitt, position und zustandswert im jeweiligen jetzt</p>
+      <p class="subtitle">zeitabschnitt, position und systemzustand im jeweiligen jetzt</p>
     </header>
 
     <section class="intro" aria-label="hinweis zur funktionsweise">
@@ -89,10 +89,13 @@
           <p class="value" id="res-segment">–</p>
           <p class="meta" id="res-degree">–</p>
           <p class="detail" id="res-precision">–</p>
+          <p class="detail" style="margin-top: 0.45rem;">
+            einordnung: der jahreskreis der sonne wird in 64 abschnitte (segmente) und je 6 unterabschnitte (linien) geteilt – wie markierungen auf einem maßband. t1 zeigt den startpunkt, t2 einen um 88° versetzten bezugspunkt.
+          </p>
         </article>
 
         <article class="result-box">
-          <h2>3. mönch 76 (zugelost)</h2>
+          <h2>3. mönch 76 systemzustand</h2>
           <p class="value" id="res-moench-title">–</p>
           <p class="meta" id="res-moench-element">–</p>
           <p class="detail">automatisch aus 32 zuständen gezogen</p>
@@ -104,7 +107,7 @@
         <p class="detail">
           diesen text kannst du kopieren und in eine ki deiner wahl einfügen, um die drei messwerte in schlichter alltagssprache spiegeln zu lassen:
         </p>
-        <textarea id="ki-prompt" rows="13" readonly></textarea>
+        <textarea id="ki-prompt" rows="15" readonly></textarea>
         <div class="actions">
           <button type="button" id="btn-copy" class="secondary">textbaustein kopieren</button>
           <span id="copy-status" class="status"></span>
